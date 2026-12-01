@@ -21,7 +21,7 @@ load_dotenv()
 
 # 配置
 FOREX_FACTORY_URL = os.getenv("FOREX_FACTORY_URL", "https://nfs.faireconomy.media/ff_calendar_thisweek.json")
-OUTPUT_DIR = os.getenv("OUTPUT_DIR", "/home/ubuntu/.openclaw/workspace/shared/02_outbox")
+OUTPUT_DIR = os.getenv("OUTPUT_DIR", "out")
 
 # 重要性过滤
 IMPACT_FILTER = {"High", "Medium"}  # 只关注高/中重要性事件

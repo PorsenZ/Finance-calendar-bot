@@ -18,7 +18,7 @@ ALPHA_VANTAGE_KEY = os.getenv("ALPHA_VANTAGE_KEY", "")
 ALPHA_VANTAGE_URL = "https://www.alphavantage.co/query"
 
 # 输出目录
-OUTPUT_DIR = "/home/ubuntu/.openclaw/workspace/shared/02_outbox"
+OUTPUT_DIR = os.getenv("OUTPUT_DIR", "out")
 
 # 手动输入的经济日历数据（需要定期更新）
 MANUAL_CALENDAR = [

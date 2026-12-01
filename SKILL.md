@@ -28,13 +28,13 @@ Use this skill when the user:
 python3 scripts/forex_factory_calendar.py
 
 # Save to file
-python3 scripts/forex_factory_calendar.py --output shared/02_outbox/economic_calendar.md
+python3 scripts/forex_factory_calendar.py --output out/economic_calendar.md
 
 # Fetch crypto events (Coindar, requires API Key)
 python3 scripts/coindar_calendar.py --api-key YOUR_KEY
 
 # Merge both sources
-python3 scripts/merged_calendar.py --output shared/02_outbox/merged_calendar.md
+python3 scripts/merged_calendar.py --output out/merged_calendar.md
 ```
 
 ### Step 2: Generate Briefing
@@ -126,7 +126,7 @@ python3 scripts/daily_briefing_integration.py
 ### 1. Copy config template
 
 ```bash
-cd /home/ubuntu/.openclaw/workspace/skills/finance-calendar/
+cd finance-calendar/
 cp .env.example .env
 ```
 
@@ -171,19 +171,10 @@ python3 scripts/send_push.py --type morning --channels local --test
 
 ## 🔒 Security Rules
 
-### NEVER Upload
-
-- ❌ `.env` file (contains real API keys)
-- ❌ `upload-to-github.sh` (contains SSH key paths)
-- ❌ Any file with real credentials
-
-### ALWAYS Check
-
-- ✅ `.gitignore` includes all sensitive patterns
-- ✅ Upload script excludes sensitive files
-- ✅ Use only the dedicated upload script
-
-**See**: [REPOSITORY_SECURITY_RULES.md](REPOSITORY_SECURITY_RULES.md)
+- ❌ Never commit `.env` — it holds real API keys and channel targets
+- ❌ Never commit any file containing real credentials
+- ✅ Keep `.gitignore` covering all sensitive patterns
+- ✅ Every key is read from the environment at runtime
 
 ---
 
@@ -205,32 +196,11 @@ finance-calendar/
 
 ---
 
-## 🔗 Repository Management
-
-### Public Repository (Skill Sharing)
-- **URL**: https://github.com/PorsenZ/Finance-calendar-bot
-- **Upload Method**: ONLY use `upload-to-github.sh` script
-- **Purpose**: Share finance-calendar skill publicly
-- **Visibility**: Public
-
-### Private Repository (Workspace Backup)
-- **URL**: git@github.com:PorsenZ/myOpenClaw.git
-- **Management**: Use Git directly
-- **Purpose**: Private backup of complete OpenClaw configuration
-- **Visibility**: Private
-
-### ⚠️ Critical Rules
-- `upload-to-github.sh` → ONLY for Finance-calendar-bot (public)
-- Git config → ONLY for myOpenClaw (private)
-- NEVER mix these two systems!
-
----
-
 ## 🔗 Related Links
 
 - **Forex Factory**: https://www.forexfactory.com/calendar
+- **CoinMarketCal**: https://coinmarketcal.com/
 - **Coindar**: https://coindar.org/
-- **Security Rules**: [REPOSITORY_SECURITY_RULES.md](REPOSITORY_SECURITY_RULES.md)
 
 ---
 

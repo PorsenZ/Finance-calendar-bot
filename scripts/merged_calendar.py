@@ -10,7 +10,7 @@ from datetime import datetime
 
 # 脚本路径
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-OUTPUT_DIR = os.getenv("OUTPUT_DIR", "/home/ubuntu/.openclaw/workspace/shared/02_outbox")
+OUTPUT_DIR = os.getenv("OUTPUT_DIR", "out")
 
 def run_script(script_name: str, args: str = "") -> bool:
     """运行子脚本"""

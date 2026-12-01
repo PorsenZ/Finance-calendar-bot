@@ -16,7 +16,7 @@ from typing import List, Dict, Any
 
 # 配置
 FOREX_FACTORY_URL = "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
-OUTPUT_DIR = "/home/ubuntu/.openclaw/workspace/shared/02_outbox"
+OUTPUT_DIR = os.getenv("OUTPUT_DIR", "out")
 
 # 推送配置（示例，实际使用从 .env 读取）
 FEISHU_CHANNEL = "feishu"
@@ -229,7 +229,7 @@ def send_feishu(message: str) -> bool:
     """发送到飞书"""
     print(f"📤 正在发送飞书消息到 {FEISHU_TARGET}...")
     # 这里使用 message tool 的模拟调用
-    # 实际执行需要通过 OpenClaw 的 message tool
+    # Delivery is delegated to the host runtime's message adapter
     print(f"✅ 飞书消息长度：{len(message)} 字符")
     return True
 
@@ -238,7 +238,7 @@ def send_telegram(message: str) -> bool:
     """发送到 Telegram"""
     print(f"📤 正在发送 Telegram 消息到 {TELEGRAM_TARGET}...")
     # 这里使用 message tool 的模拟调用
-    # 实际执行需要通过 OpenClaw 的 message tool
+    # Delivery is delegated to the host runtime's message adapter
     print(f"✅ Telegram 消息长度：{len(message)} 字符")
     return True
 

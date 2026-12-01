@@ -10,7 +10,7 @@ import json
 from datetime import datetime, timedelta
 
 # 配置
-OUTPUT_DIR = "/home/ubuntu/.openclaw/workspace/shared/02_outbox"
+OUTPUT_DIR = os.getenv("OUTPUT_DIR", "out")
 CACHE_DIR = os.path.join(OUTPUT_DIR, "cache")
 CACHE_EXPIRY_MINUTES = 5  # 缓存 5 分钟
 

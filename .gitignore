@@ -28,7 +28,7 @@ wheels/
 .env.local
 .env.*.local
 
-# 上传脚本和指南 - 包含 SSH 密钥路径、仓库信息、上传逻辑，绝对不能公开！
+# Deployment helpers that may contain SSH key paths or repository metadata
 upload-to-github.sh
 UPLOAD_GUIDE.md
 

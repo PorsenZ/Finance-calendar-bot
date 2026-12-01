@@ -12,7 +12,7 @@ from datetime import datetime, timedelta
 
 # 配置
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-OUTPUT_DIR = os.getenv("OUTPUT_DIR", "/home/ubuntu/.openclaw/workspace/shared/02_outbox")
+OUTPUT_DIR = os.getenv("OUTPUT_DIR", "out")
 
 def run_merged_calendar():
     """运行合并脚本获取数据"""
@@ -143,13 +143,13 @@ def send_message(message: str, channels: list):
         if channel == 'feishu':
             account = os.getenv("FEISHU_ACCOUNT", "news")
             print(f"📤 正在发送飞书消息（账号：{account}）...")
-            # 这里需要调用 OpenClaw 的 message tool
+            # Delivery is delegated to the host runtime's message adapter
             # 由于是脚本，暂时只打印
             print(f"✅ 飞书消息长度：{len(message)} 字符")
         elif channel == 'telegram':
             target = os.getenv("TELEGRAM_TARGET", "1909055980")
             print(f"📤 正在发送 Telegram 消息（target: {target}）...")
-            # 这里需要调用 OpenClaw 的 message tool
+            # Delivery is delegated to the host runtime's message adapter
             print(f"✅ Telegram 消息长度：{len(message)} 字符")
 
 def main():

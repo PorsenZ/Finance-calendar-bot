@@ -9,7 +9,7 @@ import os
 from datetime import datetime, timedelta
 
 # 输出目录
-OUTPUT_DIR = "/home/ubuntu/.openclaw/workspace/shared/02_outbox"
+OUTPUT_DIR = os.getenv("OUTPUT_DIR", "out")
 
 # 手动输入的经济日历数据（示例）
 MANUAL_CALENDAR = [
